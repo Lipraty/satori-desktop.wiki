@@ -28,6 +28,35 @@ Satori App Protocol 在 Satori Protocol 优秀的设计上进一步完整支持�
 
 增加了专为 IM App 所使用的资源扩展，以完整适应 Satori Desktop 的所有场景:
 
+#### 消息 (Message)
+
+在 Satori Protocol 原有的基础上增加了一些字段，以更好的支持例如消息同步、状态追踪等需要的功能。
+
+| 字段 | 类型 | 描述 |
+| --- | --- | --- |
+| seq |  BigInt | 消息序列号，int64 类型 |
+| channel_id | string | 频道 ID |
+| sync_flag | SyncFlag | 同步标记 |
+| dead | boolean? | 是否为死消息 |
+| is_event | boolean? | 是否为事件消息 |
+| event_type | string? | 事件类型 |
+| event_id | string? | 事件 ID 对应事件表的 uid |
+| edited_at | number? | 消息编辑的时间戳 |
+| dead_at | number? | 消息删除的时间戳 |
+
+##### SyncFlag
+
+同步标记用于标识消息在一个消息 Span 中的位置:
+
+| 名称 | 值 | 描述 |
+| --- | --- | --- |
+| SPAN | 0 | 位于区间内的普通消息 |
+| OLDEST | 1 | 最旧端点 |
+| NEWEST | 2 | 最新端点 |
+| ISOLATED | 3 | 孤立消息，不在区间内 |
+
+
+
 #### 应用实例 (App)
 
 应用实例资源表示一个 Satori App 实例的所有运行时数据和状态，包括配置项、UI 状态、插件 UI 等。
