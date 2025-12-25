@@ -1,5 +1,3 @@
-# Satori App Protocol
-
 Satori App Protocol (简称 SAP) 是 [Satori Protocol](https://satori.chat/zh-CN) 的超集。是为进一步支持即时通讯客户端应用场景而设计的扩展协议。
 
 ## 扩展
