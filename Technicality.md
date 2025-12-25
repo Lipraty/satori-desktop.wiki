@@ -2,11 +2,7 @@
 
 ## 项目架构
 
-Satori App for Desktop 在架构上采用了前后端分离的设计，前端使用 Vue.js 构建用户界面，后端使用 Cordis 作为插件化服务容器。前后端通过 Satori App Protocol (SAP) 进行通讯。
-
-### Web 前端
-
-### 后端结构
+详见 [Architecture Design](./Architecture-Design)
 
 ## 存储设计
 
