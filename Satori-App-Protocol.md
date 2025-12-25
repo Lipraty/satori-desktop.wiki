@@ -1,28 +1,21 @@
 # Satori App Protocol
 
-Satori App Protocol (简称 SAP) 是 Satori Protocol 的超集。是为 Satori Desktop 的完整 IM 应用场景需求诞生的协议，并且完全兼容原有的 Satori Protocol。
-
-## 设计
-
-Satori App Protocol 在 Satori Protocol 优秀的设计上进一步完整支持了 IM App 应用场景，包括：
-
-- **应用资源**: 提供一个 App 实例的运行时数据和状态
-- **会话管理**: 提供会话列表、未读计数、草稿等功能
-- **消息同步**: 支持离线消息、消息序列、增量同步等机制
-- **状态追踪**: 提供消息状态、已读回执、输入状态等实时反馈
-- **设备管理**: 支持多设备同步、在线状态、推送通知等功能
+Satori App Protocol (简称 SAP) 是 [Satori Protocol](https://satori.chat/zh-CN) 的超集。是为进一步支持即时通讯客户端应用场景而设计的扩展协议。
 
 ## 扩展
 
-在 Satori Protocol 的基础上引入了以下核心概念:
+在 Satori Protocol 的基础上引入了以下扩展
 
 ### 统一扩展
 
-为所有的资源对象增加 `uid` 字段，并且作为数据库自增主键:
+为所有的资源对象增加 `uid` 字段，吃饱并且作为数据库自增主键:
 
 | 字段 | 类型 | 描述 |
 | --- | --- | --- |
-| uid | BigInt | 资源的唯一标识符,自增主键 |
+| uid | BigInt | 数据库主键 |
+
+> [!TIP]
+> `uid` 仅在「主键」场景下使用，例如「数据库主键」或前端列表中的 `:key=uid`，不在任何业务逻辑中使用。
 
 ### 资源扩展
 
@@ -32,17 +25,14 @@ Satori App Protocol 在 Satori Protocol 优秀的设计上进一步完整支持�
 
 在 Satori Protocol 原有的基础上增加了一些字段，以更好的支持例如消息同步、状态追踪等需要的功能。
 
+##### 类型定义
+
 | 字段 | 类型 | 描述 |
 | --- | --- | --- |
 | seq |  BigInt | 消息序列号，int64 类型 |
 | channel_id | string | 频道 ID |
 | sync_flag | SyncFlag | 同步标记 |
 | dead | boolean? | 是否为死消息 |
-| is_event | boolean? | 是否为事件消息 |
-| event_type | string? | 事件类型 |
-| event_id | string? | 事件 ID 对应事件表的 uid |
-| edited_at | number? | 消息编辑的时间戳 |
-| dead_at | number? | 消息删除的时间戳 |
 
 ##### SyncFlag
 
@@ -55,7 +45,9 @@ Satori App Protocol 在 Satori Protocol 优秀的设计上进一步完整支持�
 | NEWEST | 2 | 最新端点 |
 | ISOLATED | 3 | 孤立消息，不在区间内 |
 
+##### API
 
+<badge>post</badge> `/v1/message/sync`
 
 #### 应用实例 (App)
 
