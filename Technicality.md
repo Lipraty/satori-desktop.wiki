@@ -67,7 +67,7 @@ Satori App for Desktop 在架构上采用了前后端分离的设计，前端使
 
 消息区间 (Span) 是指一段连续的消息序列，这是一个不存在于 SAP 协议中的概念，但是消息区间模型能够解决本地模型最复杂的问题：局部分页、缓存机制、数据同步、状态机管理、查询定位等。
 
-并且可以看到，扩展的 [Message](./message-extension.md#def-message) 对象中的 `sync_flag` 字段正是为支持消息区间而设计的。这些消息在时间和逻辑上是相关联的，并且因为 Span 是 channel-aware 的，所以天然承担了 Channel Timeline 的职能，即在 Channel 维度上对消息进行排序和分段。
+并且可以看到，扩展的 Message 对象中的 `sync_flag` 字段正是为支持消息区间而设计的。这些消息在时间和逻辑上是相关联的，并且因为 Span 是 channel-aware 的，所以天然承担了 Channel Timeline 的职能，即在 Channel 维度上对消息进行排序和分段。
 
 其模型实现如下：
 ```ts
@@ -84,6 +84,14 @@ interface Span {
 ```
 
 每个 Channel 会维护一个 Span 链表，链表中的每个节点代表一个消息区间 (Span)。Span 之间通过 `prev` 和 `next` 字段相互连接，形成一个双向链表。
+
+#### Span Type
+
+Span 有三种类型：
+
+- `remote`: 一个完备，消息完整且均已入库的 Span
+- `local`: 一个完备，消息完整但是在内存中的 Span
+- `sync`: 正在入库的 Span
 
 ## 用户会话
 
