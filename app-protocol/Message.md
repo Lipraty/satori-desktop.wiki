@@ -1,10 +1,6 @@
-# 消息 (Message)
-
-Satori App Protocol 为 [Message](https://satori.chat/zh-CN/resources/message#def-message) 对象增加了以下字段，以支持 IM 应用所需的功能：
+为 [Message](https://satori.chat/zh-CN/resources/message#def-message) 对象增加了以下字段，以支持 IM 应用所需的功能：
 
 ## 类型定义
-
-在 Satori App Protocol 中，[Message](https://satori.chat/zh-CN/resources/message#def-message) 对象增加了以下字段:
 
 ### Message
 
