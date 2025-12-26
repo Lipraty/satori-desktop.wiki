@@ -6,8 +6,8 @@
 
 # Satori App Protocol
 
-- [概述](./sap-index)
-- [统一扩展](./sap-universal-extension)
-- [消息扩展](./sap-message-extension)
-- [事件资源](./sap-event)
-- [应用状态](./sap-app-state)
+- [概述](./Satori-App-Protocol)
+- [统一扩展](./Extension)
+- [消息扩展](./Message)
+- [事件资源](./Event)
+- [应用状态](./AppState)
