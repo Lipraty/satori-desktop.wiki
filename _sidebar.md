@@ -1,12 +1,10 @@
-## Satori App for Desktop
+# Satori App for Desktop
 
 - [主页](./) 
 - [技术细节](./Technicality)
 - [架构设计](./Architecture-Design)
 
----
-
-## Satori App Protocol
+# Satori App Protocol
 
 - [概述](./sap-index)
 - [统一扩展](./sap-universal-extension)

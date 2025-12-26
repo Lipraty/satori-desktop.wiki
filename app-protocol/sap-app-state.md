@@ -4,7 +4,7 @@ AppState 资源用于存储和同步与后端业务逻辑无关的应用状态�
 
 ## 类型定义
 
-### AppState {#def-app-state}
+### AppState
 
 | 字段 | 类型 | 描述 |
 | --- | --- | --- |
@@ -14,21 +14,21 @@ AppState 资源用于存储和同步与后端业务逻辑无关的应用状态�
 | version | string? | 版本号，用于冲突检测 |
 | updated_at | number? | 更新时间戳 |
 
-::: tip
-`state` 字段的内容完全由应用自定义，协议不对其结构做任何限制。常见的内容包括:
-- UI 配置(窗口位置、大小、可见性等)
-- 主题设置(颜色、字体、模式等)
-- 语言和地区设置
-- 插件配置
-- 自定义快捷键
-- 用户偏好设置
-:::
+> [!TIP]
+> `state` 字段的内容完全由应用自定义，协议不对其结构做任何限制。常见的内容包括:
+> - UI 配置(窗口位置、大小、可见性等)
+> - 主题设置(颜色、字体、模式等)
+> - 语言和地区设置
+> - 插件配置
+> - 自定义快捷键
+> - 用户偏好设置
 
 ## API
 
-### 获取应用状态 {#api-app-state-get}
+### 获取应用状态
 
-> <badge>POST</badge> `/app.state.get` {.route}
+![POST](https://img.shields.io/badge/POST-green)
+`/app.state.get`
 
 | 字段 | 类型 | 描述 |
 | --- | --- | --- |
@@ -37,9 +37,10 @@ AppState 资源用于存储和同步与后端业务逻辑无关的应用状态�
 
 获取应用状态。返回一个 [AppState](#def-app-state) 对象。如果状态不存在，返回一个默认的空对象。
 
-### 更新应用状态 {#api-app-state-update}
+### 更新应用状态
 
-> <badge>POST</badge> `/app.state.update` {.route}
+![POST](https://img.shields.io/badge/POST-green)
+`/app.state.update`
 
 | 字段 | 类型 | 描述 |
 | --- | --- | --- |
