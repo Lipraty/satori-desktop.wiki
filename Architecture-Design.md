@@ -118,3 +118,66 @@ graph TB
 - **核心服务**:
   - **Cordis**: 依赖注入容器，管理服务生命周期、动态插件加载和管理
   - **Satori Core**: 统一聊天协议处理
+
+### 数据流图
+
+以下是 Satori Desktop 的完整数据处理流程，涵盖从平台消息接收到用户界面展示的全链路：
+
+```mermaid
+flowchart TD
+    %% 外部输入
+    A[平台网络事件<br/>Discord/Telegram/QQ等] --> B[Satori Platform Adapter<br/>协议解码转换]
+    
+    %% 服务端处理层
+    B --> C[Satori Core<br/>统一消息协议]
+    C --> D[Event Bus<br/>Cordis事件系统]
+    D --> E[Core Service Layer<br/>业务逻辑处理]
+    E --> F[Data Persistence<br/>消息存储/历史记录]
+    
+    %% 通讯层
+    E --> G[Communication Layer<br/>通讯层]
+    D --> G
+    
+    %% 适配器支持
+    G --> H[IPC Adapter<br/>Electron环境]
+    G --> I[WebSocket Adapter<br/>Web环境] 
+    G --> J[HTTP Adapter<br/>RESTful API]
+    
+    %% 客户端层
+    H --> K[Frontend<br/>Vue.js应用]
+    I --> K
+    J --> K
+    
+    %% UI渲染
+    K --> L[Message<br/>消息界面]
+    K --> M[Network<br/>网络配置]
+    K --> N[Settings<br/>系统设置]
+    
+    %% 用户交互回流
+    L --> O[User Actions<br/>发送消息/操作]
+    M --> O
+    N --> O
+    O --> G
+    
+    %% 配置管理
+    P[Configuration<br/>config.json] --> E
+    P --> K
+    
+    %% 插件系统
+    Q[Plugin System<br/>动态插件加载] --> D
+    Q --> R[External Plugins<br/>第三方扩展]
+    R --> D
+
+    %% 样式定义
+    classDef platform fill:#e1f5fe
+    classDef service fill:#f3e5f5  
+    classDef communication fill:#fff3e0
+    classDef frontend fill:#e8f5e8
+    classDef plugin fill:#fce4ec
+    
+    class A,B platform
+    class C,D,E,F service
+    class G,H,I,J communication
+    class K,L,M,N frontend
+    class Q,R plugin
+```
