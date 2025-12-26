@@ -1,8 +1,4 @@
-# 架构设计
-
-## 项目概述
-
-Satori Desktop 是一个基于 [Satori 协议](https://satori.js.org/) 的跨平台通用聊天应用程序。它采用本地化的 C/S 架构设计，客户端和服务端都运行在同一台机器上，通过多种通讯方式进行交互。
+Satori App for Desktop 是一个基于 [Satori 协议](https://satori.js.org/) 的跨平台通用聊天应用程序。它采用本地化的 C/S 架构设计，客户端和服务端都运行在同一台机器上，通过多种通讯方式进行交互。
 
 ### 技术选型
 
@@ -27,7 +23,7 @@ Satori Desktop 是一个基于 [Satori 协议](https://satori.js.org/) 的跨平
 
 ## 总体架构
 
-Satori Desktop 采用**混合架构**设计，结合传统 C/S 模式与现代插件化架构。
+Satori App for Desktop 采用**混合架构**设计，结合传统 C/S 模式与现代插件化架构。
 
 ### 核心架构组件
 
@@ -121,7 +117,7 @@ graph TB
 
 ### 数据流图
 
-以下是 Satori Desktop 的完整数据处理流程，涵盖从平台消息接收到用户界面展示的全链路：
+以下是 Satori App for Desktop 的完整数据处理流程，涵盖从平台消息接收到用户界面展示的全链路：
 
 ```mermaid
 flowchart TD
