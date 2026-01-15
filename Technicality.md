@@ -6,17 +6,13 @@
 
 ## AppState 设计
 
-在 Satori App Protocol 中，为了保障多端应用的一致性和用户体验，加入了 [AppState](./App-State) 资源，用于同步应用的「状态」。并且由于 SAP 协议并不约束内容结构于版本管理，因此需要在 SAD 中进行相应的设计和实现。
-
-### 具名空间
-
-为了避免不同模块之间的状态冲突，首先我们引入了「具名空间」的概念。每个模块在存储和读取 AppState 时，都必须指定一个唯一的命名空间（namespace）。这样可以确保不同模块的状态数据不会互相覆盖或冲突。
-
-并且 SAD Core 本身占用一个名为 `app` 的命名空间，用于存储核心应用状态，例如配置项、国际化等。
+在 Satori App Protocol 中，为了保障多端应用的一致性和用户体验，加入了 [AppState](./App-State) 资源，用于同步应用的「状态」。SAD 的具体 AppState 实现设计详见 [App State Design](./App-State-Design)，包括两个核心命名空间的定义、同步策略和扩展机制。
 
 ## 存储设计
 
 在使用 Satori App Protocol 作为前后端通讯协议的基础时，我们就确定了一个核心概念：**资源即数据**。所有 SAP 定义的资源对象，都是我们存储设计的基础单元。
+
+其中，AppState 的具体实现和命名空间设计请参考 [App State Design](./App-State-Design)。
 
 ### 资源存储
 
@@ -141,23 +137,8 @@ Span 有三种类型：
 
 ## 用户会话
 
-用户会话 (Conversation) 是指用户与某些频道的聊天会话。每个用户可以有多个会话，每个会话对应一个频道。会话用于管理用户的聊天列表、未读消息数等信息。
+用户会话 (Conversation) 是指用户与某些频道的聊天会话。用户会话的状态定义和持久化设计详见 [App State Design - 命名空间: conversation](./App-State-Design#命名空间-conversation)。
 
-究其本质，会话只是用户在应用中的即时上下文状态，其并不属于一个事实数据，因此 SAP 并未对会话进行定义，会话的管理和存储完全由 SAD 实现，并通过 AppState 进行持久化。
-
-在 SAD 视角中，会话是用户 UI 状态与 Span 的集合，因此会话模型实现如下：
-```ts
-interface Conversation {
-  type: `channel` | `group` | `private`
-  pinned: boolean
-  platform: string
-  channelId: string
-  spanHead: Span
-  spanTail: Span
-  unreadCount: number
-  draft: string
-  mute: boolean
-}
-```
+其中，会话包含的 Span 链表是内存结构，由本地消息缓存维护，不需要在 AppState 中持久化。详见下文「[消息区间](#消息区间)」部分。
 
 
